@@ -1,14 +1,12 @@
 package com.israel.alumnos.model;
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.persistence.*;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-
-import java.util.List;
 
 @Entity
 @Getter
@@ -21,8 +19,5 @@ public class Semestre {
     private Long id;
     private String nombre;
 
-    // Un semestre tiene MUCHAS materias
-    @OneToMany(mappedBy = "semestre", cascade = CascadeType.ALL)
-    @JsonIgnore // Evita el error de recursividad infinita al convertir a JSON
-    private List<Materia> materias;
+  
 }
